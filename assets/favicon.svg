@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <!-- Dark Luxury Backdrop with Subtle Cyber Border -->
+  <rect width="100" height="100" rx="22" fill="#0a0a0a"/>
+  <rect x="2" y="2" width="96" height="96" rx="20" stroke="rgba(255,255,255,0.22)" stroke-width="2.5"/>
+  
+  <!-- Outer Isometric Quantum Hexagon -->
+  <path d="M50 16L80 33.5V66.5L50 84L20 66.5V33.5L50 16Z" stroke="#ffffff" stroke-width="4.5" stroke-linejoin="round"/>
+  
+  <!-- Neural Vertex Connectors -->
+  <path d="M50 16V50M80 33.5L50 50M20 33.5L50 50M50 50V84M80 66.5L50 50M20 66.5L50 50" stroke="rgba(255,255,255,0.6)" stroke-width="2.5" stroke-linecap="round"/>
+  
+  <!-- Inner Floating Aether Crystal -->
+  <polygon points="50,34 64,42 64,58 50,66 36,58 36,42" fill="#ffffff"/>
+  <circle cx="50" cy="50" r="4" fill="#0a0a0a"/>
+</svg>

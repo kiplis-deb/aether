@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Aether — Sheer Artificial Intelligence</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="apple-touch-icon" href="assets/favicon.svg">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/home.css">
+</head>
+<body class="home-page">
+
+    <!-- Animated Cybergrid Background Canvas (Full Page Fixed) -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- ====== TOP NAVIGATION BAR ====== -->
+    <header class="bmw-navbar" id="navbar">
+        <div class="bmw-nav-container">
+            <!-- Logo Lockup (Brand + Tagline on Shared Baseline) -->
+            <a href="home.html" class="bmw-logo-lockup">
+                <div class="bmw-roundel">
+                    <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: 100%;">
+                        <path d="M50 16L80 33.5V66.5L50 84L20 66.5V33.5L50 16Z" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round"/>
+                        <path d="M50 16V50M80 33.5L50 50M20 33.5L50 50M50 50V84M80 66.5L50 50M20 66.5L50 50" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" opacity="0.6"/>
+                        <polygon points="50,34 64,42 64,58 50,66 36,58 36,42" fill="currentColor"/>
+                        <circle cx="50" cy="50" r="4" fill="var(--bg-primary, #0a0a0a)"/>
+                    </svg>
+                </div>
+                <span class="bmw-brand-name">Aether</span>
+                <span class="bmw-tagline" data-i18n="nav_tagline">Autonomous AI Intelligence</span>
+            </a>
+
+            <!-- Navigation Links (Plain Text at 16px Weight 400 — No Pills, No Chips) -->
+            <nav class="bmw-nav-links" id="navLinks">
+                <a href="#instruments" class="bmw-nav-link" data-i18n="nav_instruments">Instruments</a>
+                <a href="#specifications" class="bmw-nav-link" data-i18n="nav_specifications">Specifications</a>
+                <a href="#intelligence" class="bmw-nav-link" data-i18n="nav_intelligence">Intelligence</a>
+                <a href="dashboard.html" class="bmw-nav-link" data-i18n="nav_workspace">Workspace</a>
+            </nav>
+
+            <div class="bmw-nav-actions">
+                <!-- Language Switcher Capsule -->
+                <div class="lang-toggle">
+                    <button class="lang-btn active" data-lang="en" onclick="setLanguage('en')">EN</button>
+                    <button class="lang-btn" data-lang="id" onclick="setLanguage('id')">ID</button>
+                </div>
+
+                <!-- Theme Toggle Button -->
+                <button class="bmw-theme-btn" id="themeToggleBtn" onclick="toggleThemeGlobal()" title="Toggle Theme" aria-label="Toggle Theme">
+                    <i class='bx bx-sun theme-toggle-icon'></i>
+                </button>
+                <a href="index.html" class="bmw-btn-primary">
+                    <span data-i18n="nav_get_started">Get Started</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ====== BIG SLOGAN HERO SECTION ====== -->
+    <section class="bmw-slogan-section" id="hero-slogan">
+        <div class="bmw-container">
+            <div class="bmw-slogan-eyebrow" id="sloganEyebrow">
+                <span class="eyebrow-accent">//</span> THE NEXT GENERATION OF PRODUCTIVITY
+            </div>
+
+            <h1 class="bmw-big-slogan" id="sloganHeading">
+                SHEER ARTIFICIAL INTELLIGENCE.
+            </h1>
+
+            <p class="bmw-slogan-lead" id="sloganLead">
+                Engineered for speed. Crafted with architectural discipline. Experience uncompromising AI synthesis, code refactoring, and data intelligence in one distilled workspace.
+            </p>
+
+            <div class="bmw-slogan-actions">
+                <a href="index.html" class="bmw-btn-primary">
+                    <span data-i18n="slogan_cta_free">Get Started Free</span>
+                    <i class='bx bx-right-arrow-alt'></i>
+                </a>
+                <a href="#instruments" class="bmw-btn-secondary">
+                    <span data-i18n="slogan_cta_explore">Explore Instruments</span>
+                </a>
+            </div>
+
+            <div>
+                <a href="dashboard.html" class="bmw-inline-chevron-link" style="margin-top: 16px;">
+                    <span class="chevron">&#8250;</span>
+                    <span data-i18n="slogan_cta_launch">Launch Command Center</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== TYPOGRAPHIC STATEMENT STRIP ====== -->
+    <section class="bmw-statement-strip">
+        <div class="bmw-statement-text" id="statementText">
+            UNCOMPROMISING PRECISION &bull; 38MS ZERO-LATENCY STREAMING &bull; SHEER PERFORMANCE &bull; 20+ LANGUAGES
+        </div>
+    </section>
+
+    <!-- ====== SURFACE BAND SECTION (FOG #F1F1F1 — AI INSTRUMENTS) ====== -->
+    <section class="bmw-surface-band" id="instruments">
+        <div class="bmw-container">
+            <div class="bmw-section-header">
+                <div class="bmw-section-label" data-i18n="sec_instruments_label">Instruments</div>
+                <h2 class="bmw-section-title" data-i18n="sec_instruments_title">Engineered Capabilities.</h2>
+            </div>
+
+            <div class="bmw-tools-grid">
+                <!-- Card 01 -->
+                <a href="dashboard.html" class="bmw-tool-card">
+                    <div>
+                        <div class="bmw-card-top">
+                            <span class="bmw-card-num">01</span>
+                            <i class='bx bx-edit-alt' style="font-size: 20px;"></i>
+                        </div>
+                        <h3 class="bmw-card-title" data-i18n="tool_writer_title">AI Writer Engine</h3>
+                        <p class="bmw-card-desc" data-i18n="tool_writer_desc">Synthesize technical docs, architectural reviews, and proposals with precision tone controls.</p>
+                    </div>
+                    <div class="bmw-card-action">
+                        <span data-i18n="tool_writer_action">&#8250; Launch Writer</span>
+                    </div>
+                </a>
+
+                <!-- Card 02 -->
+                <a href="dashboard.html" class="bmw-tool-card">
+                    <div>
+                        <div class="bmw-card-top">
+                            <span class="bmw-card-num">02</span>
+                            <i class='bx bx-code-alt' style="font-size: 20px;"></i>
+                        </div>
+                        <h3 class="bmw-card-title" data-i18n="tool_ide_title">IDE Helper & Debugger</h3>
+                        <p class="bmw-card-desc" data-i18n="tool_ide_desc">Refactor codebases, inspect memory allocations, and generate test matrices in 20+ languages.</p>
+                    </div>
+                    <div class="bmw-card-action">
+                        <span data-i18n="tool_ide_action">&#8250; Launch IDE</span>
+                    </div>
+                </a>
+
+                <!-- Card 03 -->
+                <a href="dashboard.html" class="bmw-tool-card">
+                    <div>
+                        <div class="bmw-card-top">
+                            <span class="bmw-card-num">03</span>
+                            <i class='bx bx-file' style="font-size: 20px;"></i>
+                        </div>
+                        <h3 class="bmw-card-title" data-i18n="tool_summarizer_title">Document Summarizer</h3>
+                        <p class="bmw-card-desc" data-i18n="tool_summarizer_desc">Extract key insights, action matrices, and telemetry data points from unstructured documents.</p>
+                    </div>
+                    <div class="bmw-card-action">
+                        <span data-i18n="tool_summarizer_action">&#8250; Launch Summarizer</span>
+                    </div>
+                </a>
+
+                <!-- Card 04 -->
+                <a href="dashboard.html" class="bmw-tool-card">
+                    <div>
+                        <div class="bmw-card-top">
+                            <span class="bmw-card-num">04</span>
+                            <i class='bx bx-world' style="font-size: 20px;"></i>
+                        </div>
+                        <h3 class="bmw-card-title" data-i18n="tool_translator_title">Neural Translator</h3>
+                        <p class="bmw-card-desc" data-i18n="tool_translator_desc">Context-aware neural translation preserving technical terminology, markdown, and code blocks.</p>
+                    </div>
+                    <div class="bmw-card-action">
+                        <span data-i18n="tool_translator_action">&#8250; Launch Translator</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== TECHNICAL SPECIFICATIONS SECTION ====== -->
+    <section class="bmw-display-section" id="specifications" style="padding-bottom: 80px;">
+        <div class="bmw-container">
+            <div class="bmw-section-header" style="text-align: left; margin-bottom: 40px;">
+                <div class="bmw-section-label" data-i18n="sec_specs_label">Specifications</div>
+                <h2 class="bmw-section-title" data-i18n="sec_specs_title">Performance Metrics.</h2>
+            </div>
+
+            <div class="bmw-spec-grid">
+                <div class="bmw-spec-item">
+                    <div class="bmw-spec-value">99.99%</div>
+                    <div class="bmw-spec-label" data-i18n="spec_sla_label">Uptime SLA</div>
+                    <p class="bmw-spec-desc" data-i18n="spec_sla_desc">Fault-tolerant distributed infrastructure designed for mission-critical workflows.</p>
+                </div>
+
+                <div class="bmw-spec-item">
+                    <div class="bmw-spec-value">38ms</div>
+                    <div class="bmw-spec-label" data-i18n="spec_latency_label">Mean Latency</div>
+                    <p class="bmw-spec-desc" data-i18n="spec_latency_desc">Sub-50ms response times streamed directly to your edge client nodes.</p>
+                </div>
+
+                <div class="bmw-spec-item">
+                    <div class="bmw-spec-value">14.8M</div>
+                    <div class="bmw-spec-label" data-i18n="spec_invocations_label">Daily Invocations</div>
+                    <p class="bmw-spec-desc" data-i18n="spec_invocations_desc">Processing billions of contextual tokens per day with enterprise security.</p>
+                </div>
+
+                <div class="bmw-spec-item">
+                    <div class="bmw-spec-value">0px</div>
+                    <div class="bmw-spec-label" data-i18n="spec_aesthetic_label">Precision Aesthetic</div>
+                    <p class="bmw-spec-desc" data-i18n="spec_aesthetic_desc">Squared geometry with shadow-free surface polarity and typographic restraint.</p>
+                </div>
+            </div>
+
+            <!-- High-Visibility Architectural Specifications Table -->
+            <div class="bmw-table-container">
+                <div class="bmw-table-header-bar">
+                    <span class="bmw-table-title" data-i18n="table_benchmark_title">SYSTEM BENCHMARK & CAPABILITY MATRIX</span>
+                    <span class="bmw-table-badge">AETHER v3.6 ENTERPRISE</span>
+                </div>
+                <div class="bmw-table-wrapper">
+                    <table class="bmw-data-table">
+                        <thead>
+                            <tr>
+                                <th data-i18n="table_th_dimension">Specification Dimension</th>
+                                <th data-i18n="table_th_nexus">Aether Engine</th>
+                                <th data-i18n="table_th_legacy">Standard Web AI</th>
+                                <th data-i18n="table_th_status">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong data-i18n="table_row1_title">Inference Speed</strong><span class="table-subtext" data-i18n="table_row1_sub">Edge streaming latency</span></td>
+                                <td><span class="table-highlight">38 ms</span> (Sub-50ms)</td>
+                                <td>450 - 1200 ms</td>
+                                <td><span class="table-status-badge active"><i class='bx bx-check-circle'></i> <span data-i18n="table_status_optimal">Optimal</span></span></td>
+                            </tr>
+                            <tr>
+                                <td><strong data-i18n="table_row2_title">Context Processing</strong><span class="table-subtext" data-i18n="table_row2_sub">Window token capacity</span></td>
+                                <td><span class="table-highlight">1,000,000+</span> Tokens</td>
+                                <td>8,000 - 32,000 Tokens</td>
+                                <td><span class="table-status-badge active"><i class='bx bx-check-circle'></i> <span data-i18n="table_status_optimal">Optimal</span></span></td>
+                            </tr>
+                            <tr>
+                                <td><strong data-i18n="table_row3_title">Cybersecurity Suite</strong><span class="table-subtext" data-i18n="table_row3_sub">Dedicated security tools</span></td>
+                                <td><span class="table-highlight">6 Active Instruments</span></td>
+                                <td>None (Generic Chat)</td>
+                                <td><span class="table-status-badge active"><i class='bx bx-check-circle'></i> <span data-i18n="table_status_optimal">Optimal</span></span></td>
+                            </tr>
+                            <tr>
+                                <td><strong data-i18n="table_row4_title">Neural Translator</strong><span class="table-subtext" data-i18n="table_row4_sub">Multilingual syntax engine</span></td>
+                                <td><span class="table-highlight">20+ Languages</span> (Real-Time)</td>
+                                <td>Basic Dictionary</td>
+                                <td><span class="table-status-badge active"><i class='bx bx-check-circle'></i> <span data-i18n="table_status_optimal">Optimal</span></span></td>
+                            </tr>
+                            <tr>
+                                <td><strong data-i18n="table_row5_title">Data Privacy & Isolation</strong><span class="table-subtext" data-i18n="table_row5_sub">Zero telemetry storage</span></td>
+                                <td><span class="table-highlight">100% Client Encrypted</span></td>
+                                <td>Cloud Logging Active</td>
+                                <td><span class="table-status-badge active"><i class='bx bx-check-circle'></i> <span data-i18n="table_status_verified">Verified</span></span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== CALL TO ACTION SECTION ====== -->
+    <section class="bmw-cta-section">
+        <div class="bmw-container">
+            <div class="bmw-cta-box">
+                <h2 class="bmw-cta-title" data-i18n="cta_title">Ready to Elevate Your Daily Workflow?</h2>
+                <p class="bmw-cta-text" data-i18n="cta_desc">Join thousands of developers and professionals experiencing high-throughput AI instruments.</p>
+                <div style="display: flex; justify-content: center; gap: 16px; flex-wrap: wrap;">
+                    <a href="index.html" class="bmw-btn-primary">
+                        <span data-i18n="cta_btn_primary">Get Started Free</span>
+                    </a>
+                    <a href="dashboard.html" class="bmw-btn-secondary">
+                        <span data-i18n="cta_btn_secondary">Open Workspace</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== SIGNATURE DARK FOOTER BAND (FULL-BLEED CARBON #262626) ====== -->
+    <footer class="bmw-footer">
+        <div class="bmw-container">
+            <!-- Language Switcher Row (Plain Text Row with 24px Gaps) -->
+            <div class="bmw-footer-lang-row">
+                <span class="bmw-footer-lang-link active" onclick="setLanguage('en')">English</span>
+                <span class="bmw-footer-lang-link" onclick="setLanguage('id')">Bahasa Indonesia</span>
+            </div>
+
+            <!-- 4-Column Flat Plain White Text Links -->
+            <div class="bmw-footer-columns">
+                <div class="bmw-footer-col">
+                    <h4 class="bmw-footer-col-header" data-i18n="footer_col_quick">Quick Links</h4>
+                    <div class="bmw-footer-link-list">
+                        <a href="home.html" class="bmw-footer-link" data-i18n="footer_link_home">Home</a>
+                        <a href="dashboard.html" class="bmw-footer-link" data-i18n="footer_link_workspace">Workspace</a>
+                        <a href="index.html" class="bmw-footer-link" data-i18n="footer_link_auth">Authentication</a>
+                        <a href="#specifications" class="bmw-footer-link" data-i18n="footer_link_specs">System Specifications</a>
+                    </div>
+                </div>
+
+                <div class="bmw-footer-col">
+                    <h4 class="bmw-footer-col-header" data-i18n="footer_col_instruments">AI Instruments</h4>
+                    <div class="bmw-footer-link-list">
+                        <a href="dashboard.html" class="bmw-footer-link" data-i18n="footer_link_writer">AI Writer</a>
+                        <a href="dashboard.html" class="bmw-footer-link" data-i18n="footer_link_ide">IDE Helper</a>
+                        <a href="dashboard.html" class="bmw-footer-link" data-i18n="footer_link_summarizer">Document Summarizer</a>
+                        <a href="dashboard.html" class="bmw-footer-link" data-i18n="footer_link_translator">Neural Translator</a>
+                    </div>
+                </div>
+
+                <div class="bmw-footer-col">
+                    <h4 class="bmw-footer-col-header" data-i18n="footer_col_about">Aether.com</h4>
+                    <div class="bmw-footer-link-list">
+                        <a href="#" class="bmw-footer-link" data-i18n="footer_link_about">About Aether</a>
+                        <a href="#" class="bmw-footer-link" data-i18n="footer_link_privacy">Privacy & Policy</a>
+                        <a href="#" class="bmw-footer-link" data-i18n="footer_link_terms">Terms of Service</a>
+                        <a href="#" class="bmw-footer-link" data-i18n="footer_link_security">Security Whitepaper</a>
+                    </div>
+                </div>
+
+                <div class="bmw-footer-col">
+                    <h4 class="bmw-footer-col-header" data-i18n="footer_col_visit">Visit Us On</h4>
+                    <div class="bmw-footer-link-list">
+                        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="bmw-footer-link">GitHub</a>
+                        <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="bmw-footer-link">X (Twitter)</a>
+                        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="bmw-footer-link">LinkedIn</a>
+                        <a href="https://discord.com" target="_blank" rel="noopener noreferrer" class="bmw-footer-link">Discord Community</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Bottom Bar -->
+            <div class="bmw-footer-bottom">
+                <span data-i18n="footer_copyright">&copy; 2026 Aether Systems, Inc. All rights reserved.</span>
+                <div class="bmw-footer-bottom-links">
+                    <a href="#" class="bmw-footer-bottom-link" data-i18n="footer_legal">Legal Notice</a>
+                    <a href="#" class="bmw-footer-bottom-link" data-i18n="footer_privacy_policy">Privacy Policy</a>
+                    <a href="#" class="bmw-footer-bottom-link" data-i18n="footer_cookies">Cookie Settings</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ====== SCRIPTS ====== -->
+    <script src="js/i18n.js?v=3.6"></script>
+    <script src="js/backgrounds.js?v=3.6"></script>
+    <script>
+        // Dynamic Slogan Engine — Refreshes on every visit/reload with i18n support
+        (function initDynamicSlogans() {
+            const matrixLength = (typeof dynamicSlogansMatrix !== 'undefined') ? dynamicSlogansMatrix.length : 8;
+            const lastIdx = parseInt(sessionStorage.getItem('nexus_slogan_idx') || '-1', 10);
+            let nextIdx;
+            do {
+                nextIdx = Math.floor(Math.random() * matrixLength);
+            } while (nextIdx === lastIdx && matrixLength > 1);
+
+            sessionStorage.setItem('nexus_slogan_idx', nextIdx.toString());
+            
+            if (typeof updateHomeSlogan === 'function' && typeof getLang === 'function') {
+                updateHomeSlogan(getLang());
+            }
+        })();
+    </script>
+</body>
+</html>

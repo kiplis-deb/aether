@@ -1,0 +1,981 @@
+/* ==========================================================================
+   Aether — BMW.com Design System (Refero Styles Style Reference)
+   ========================================================================== */
+
+/* ---- Reset & Page Base ---- */
+.home-page {
+    background-color: transparent !important;
+    color: var(--text-primary);
+    font-family: var(--font);
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+    position: relative;
+    min-height: 100vh;
+}
+
+/* Container Rail (1200px max-width) */
+.bmw-container {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 24px;
+    position: relative;
+    z-index: 2;
+}
+
+/* ---- Top Navigation Bar (Glassmorphic Blur) ---- */
+.bmw-navbar {
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    height: 64px;
+    display: flex;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid var(--border-light);
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+[data-theme="dark"] .bmw-navbar {
+    background: rgba(14, 14, 16, 0.82);
+}
+
+.bmw-nav-container {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Logo Lockup (Brand Mark + Tagline on Shared Baseline) */
+.bmw-logo-lockup {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: var(--text-primary);
+}
+
+.bmw-roundel {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+    margin-right: 12px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html:not([data-theme="dark"]) .bmw-roundel,
+[data-theme="light"] .bmw-roundel {
+    background: rgba(0, 0, 0, 0.04);
+    border: 1px solid rgba(0, 0, 0, 0.09);
+    color: var(--text-primary);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+.bmw-roundel:hover {
+    transform: translateY(-1px) scale(1.05);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+.bmw-brand-name {
+    font-size: 18px;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+    margin-right: 12px;
+}
+
+.bmw-tagline {
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--text-secondary);
+    border-left: 1px solid var(--border-color);
+    padding-left: 12px;
+}
+
+/* Navigation Links (Plain Text at 16px Weight 400 — No Pills, No Chips) */
+.bmw-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.bmw-nav-link {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+    text-decoration: none;
+    transition: all 0.15s ease;
+    cursor: pointer;
+}
+
+.bmw-nav-link:hover {
+    color: var(--text-primary);
+    text-decoration: underline;
+    opacity: 0.8;
+}
+
+.bmw-nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Theme Toggle Button (Minimal Flat Rounded) */
+.bmw-theme-btn {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    width: 38px;
+    height: 38px;
+    border-radius: 50% !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 17px;
+    transition: all 0.2s ease;
+}
+
+.bmw-theme-btn:hover {
+    background: var(--bg-secondary);
+    border-color: var(--text-primary);
+    transform: scale(1.05);
+}
+
+/* Primary Button (Smooth Rounded Pill) */
+.bmw-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 30px;
+    background: var(--text-primary);
+    color: var(--bg-primary);
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: 9999px !important;
+    border: 1px solid var(--text-primary);
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.bmw-btn-primary:hover {
+    background: transparent;
+    color: var(--text-primary);
+    transform: translateY(-1px);
+}
+
+.bmw-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 30px;
+    background: transparent;
+    color: var(--text-primary);
+    font-size: 15px;
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: 9999px !important;
+    border: 1px solid var(--text-primary);
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.bmw-btn-secondary:hover {
+    background: var(--bg-secondary);
+    transform: translateY(-1px);
+}
+
+/* ---- Big Slogan Section (Dominant Typographic Centerpiece) ---- */
+.bmw-slogan-section {
+    padding: 96px 0 72px;
+    text-align: center;
+    background: transparent;
+    position: relative;
+    z-index: 2;
+}
+
+.bmw-slogan-eyebrow {
+    font-size: 14px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2.5px;
+    color: var(--text-primary);
+    opacity: 0.95;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.bmw-slogan-eyebrow .eyebrow-accent {
+    color: var(--text-tertiary);
+    font-family: monospace;
+    font-weight: 900;
+}
+
+[data-theme="dark"] .bmw-slogan-eyebrow .eyebrow-accent {
+    color: #ffffff;
+}
+
+.bmw-big-slogan {
+    font-size: clamp(48px, 8vw, 92px);
+    font-weight: 900;
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    text-transform: uppercase;
+    color: var(--text-primary);
+    max-width: 1100px;
+    margin: 0 auto 28px;
+}
+
+.bmw-slogan-lead {
+    font-size: clamp(18px, 2vw, 22px);
+    font-weight: 450;
+    line-height: 1.65;
+    color: var(--text-primary);
+    opacity: 0.92;
+    max-width: 760px;
+    margin: 0 auto 40px;
+}
+
+.bmw-slogan-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+
+/* Typographic Statement Strip */
+.bmw-statement-strip {
+    background: rgba(245, 245, 247, 0.72);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+    padding: 22px 0;
+    overflow: hidden;
+    position: relative;
+    z-index: 2;
+}
+
+[data-theme="dark"] .bmw-statement-strip {
+    background: rgba(22, 22, 24, 0.72);
+}
+
+.bmw-statement-text {
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: var(--text-primary);
+    opacity: 0.95;
+    text-align: center;
+}
+
+/* ---- Display Section Heading (BMW Signature: 300 Weight at 60px) ---- */
+.bmw-display-section {
+    padding: 80px 0 60px;
+    text-align: center;
+    background: transparent;
+    position: relative;
+    z-index: 2;
+}
+
+.bmw-display-heading {
+    font-size: clamp(34px, 5vw, 60px);
+    font-weight: 800;
+    line-height: 1.25;
+    color: var(--text-primary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 0 auto;
+    max-width: 960px;
+}
+
+.bmw-display-subtitle {
+    font-size: 19px;
+    font-weight: 450;
+    line-height: 1.63;
+    color: var(--text-primary);
+    opacity: 0.90;
+    max-width: 680px;
+    margin: 20px auto 0;
+}
+
+/* Inline Chevron Action Prompt Link (› Start Using Aether) */
+.bmw-inline-chevron-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+    text-decoration: none;
+    margin-top: 40px;
+    transition: color 0.15s ease, transform 0.15s ease;
+    cursor: pointer;
+}
+
+.bmw-inline-chevron-link span.chevron {
+    font-size: 22px;
+    line-height: 1;
+    font-weight: 700;
+}
+
+.bmw-inline-chevron-link:hover {
+    text-decoration: underline;
+    transform: translateX(4px);
+}
+
+/* ---- Surface Band Section (Fog #f1f1f1 — Quiet Visual Separation) ---- */
+.bmw-surface-band {
+    background: rgba(245, 245, 247, 0.76);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    padding: 80px 0;
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+    position: relative;
+    z-index: 2;
+}
+
+[data-theme="dark"] .bmw-surface-band {
+    background: rgba(18, 18, 20, 0.76);
+}
+
+/* Section Subheader */
+.bmw-section-header {
+    margin-bottom: 48px;
+}
+
+.bmw-section-label {
+    font-size: 14px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--text-primary);
+    opacity: 0.95;
+    margin-bottom: 12px;
+}
+
+.bmw-section-title {
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 800;
+    line-height: 1.25;
+    color: var(--text-primary);
+    text-transform: uppercase;
+    letter-spacing: -0.5px;
+    margin: 0;
+}
+
+/* ---- Grid Layouts (Sharp 0px Cards, High-Visibility Bordered Glass) ---- */
+.bmw-tools-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+}
+
+.bmw-tool-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 0px;
+    padding: 32px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 270px;
+    backdrop-filter: blur(10px);
+    transition: all 0.2s ease;
+    text-decoration: none;
+    color: inherit;
+}
+
+html:not([data-theme="dark"]) .bmw-tool-card,
+[data-theme="light"] .bmw-tool-card {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid #d4d4d4;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+}
+
+.bmw-tool-card:hover {
+    border-color: #ffffff;
+    background: rgba(255, 255, 255, 0.09);
+    transform: translateY(-2px);
+}
+
+html:not([data-theme="dark"]) .bmw-tool-card:hover,
+[data-theme="light"] .bmw-tool-card:hover {
+    border-color: #121212;
+    background: rgba(250, 250, 250, 0.95);
+}
+
+.bmw-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.bmw-card-num {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--text-primary);
+    opacity: 0.8;
+    font-family: monospace;
+}
+
+.bmw-card-title {
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin: 0 0 12px;
+    letter-spacing: -0.3px;
+}
+
+.bmw-card-desc {
+    font-size: 16px;
+    font-weight: 450;
+    line-height: 1.6;
+    color: var(--text-primary);
+    opacity: 0.88;
+    margin: 0 0 24px;
+    flex: 1;
+}
+
+.bmw-card-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+/* ---- Technical Specification Grid (Engineering Excellence) ---- */
+.bmw-spec-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+html:not([data-theme="dark"]) .bmw-spec-grid,
+[data-theme="light"] .bmw-spec-grid {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid #d0d0d0;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+}
+
+.bmw-spec-item {
+    padding: 40px 28px;
+    border-right: 1px solid rgba(255, 255, 255, 0.15);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    transition: background-color 0.2s ease;
+}
+
+html:not([data-theme="dark"]) .bmw-spec-item,
+[data-theme="light"] .bmw-spec-item {
+    border-right: 1px solid #e5e5e5;
+}
+
+.bmw-spec-item:last-child {
+    border-right: none;
+}
+
+.bmw-spec-item:hover {
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.bmw-spec-value {
+    font-size: 50px;
+    font-weight: 900;
+    color: var(--text-primary);
+    line-height: 1.1;
+    margin-bottom: 10px;
+    letter-spacing: -1px;
+    text-shadow: 0 2px 10px rgba(255, 255, 255, 0.15);
+}
+
+.bmw-spec-label {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.bmw-spec-desc {
+    font-size: 15px;
+    font-weight: 450;
+    color: var(--text-primary);
+    opacity: 0.88;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* ---- High-Visibility Architectural Data Table ---- */
+.bmw-table-container {
+    width: 100%;
+    margin-top: 56px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 0px;
+    overflow: hidden;
+    backdrop-filter: blur(14px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.bmw-table-header-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 28px;
+    background: rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.bmw-table-title {
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #ffffff;
+}
+
+.bmw-table-badge {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 4px 10px;
+    background: #ffffff;
+    color: #121212;
+    text-transform: uppercase;
+    font-family: monospace;
+}
+
+.bmw-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.bmw-data-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 15px;
+}
+
+.bmw-data-table thead tr {
+    background: rgba(255, 255, 255, 0.06);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.bmw-data-table th {
+    padding: 16px 24px;
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #ffffff;
+}
+
+.bmw-data-table tbody tr {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    transition: background-color 0.15s ease;
+}
+
+.bmw-data-table tbody tr:last-child {
+    border-bottom: none;
+}
+
+.bmw-data-table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.07);
+}
+
+.bmw-data-table td {
+    padding: 18px 24px;
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 15px;
+    font-weight: 500;
+    vertical-align: middle;
+}
+
+.bmw-data-table td strong {
+    display: block;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 3px;
+}
+
+.bmw-data-table td .table-subtext {
+    font-size: 13px;
+    font-weight: 400;
+    color: rgba(255, 255, 255, 0.65);
+}
+
+.table-highlight {
+    font-weight: 800;
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.12);
+    padding: 3px 8px;
+    border-radius: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.table-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.table-status-badge i {
+    font-size: 15px;
+    color: #ffffff;
+}
+
+/* Light Theme overrides for table */
+html:not([data-theme="dark"]) .bmw-table-container,
+[data-theme="light"] .bmw-table-container {
+    background: rgba(255, 255, 255, 0.90);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-color: #d0d0d0;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+}
+
+html:not([data-theme="dark"]) .bmw-table-header-bar,
+[data-theme="light"] .bmw-table-header-bar {
+    background: rgba(248, 248, 248, 0.85);
+    border-bottom-color: #e5e5e5;
+}
+
+html:not([data-theme="dark"]) .bmw-table-title,
+[data-theme="light"] .bmw-table-title {
+    color: #121212;
+}
+
+html:not([data-theme="dark"]) .bmw-table-badge,
+[data-theme="light"] .bmw-table-badge {
+    background: #121212;
+    color: #ffffff;
+}
+
+html:not([data-theme="dark"]) .bmw-data-table thead tr,
+[data-theme="light"] .bmw-data-table thead tr {
+    background: rgba(242, 242, 242, 0.85);
+    border-bottom-color: #d8d8d8;
+}
+
+html:not([data-theme="dark"]) .bmw-data-table th,
+[data-theme="light"] .bmw-data-table th {
+    color: #121212;
+}
+
+html:not([data-theme="dark"]) .bmw-data-table tbody tr,
+[data-theme="light"] .bmw-data-table tbody tr {
+    border-bottom-color: #eeeeee;
+}
+
+html:not([data-theme="dark"]) .bmw-data-table tbody tr:hover,
+[data-theme="light"] .bmw-data-table tbody tr:hover {
+    background: rgba(247, 247, 247, 0.90);
+}
+
+html:not([data-theme="dark"]) .bmw-data-table td,
+[data-theme="light"] .bmw-data-table td {
+    color: #333333;
+}
+
+html:not([data-theme="dark"]) .bmw-data-table td strong,
+[data-theme="light"] .bmw-data-table td strong {
+    color: #121212;
+}
+
+html:not([data-theme="dark"]) .bmw-data-table td .table-subtext,
+[data-theme="light"] .bmw-data-table td .table-subtext {
+    color: #666666;
+}
+
+html:not([data-theme="dark"]) .table-highlight,
+[data-theme="light"] .table-highlight {
+    color: #121212;
+    background: #ebebeb;
+    border-color: #cccccc;
+}
+
+html:not([data-theme="dark"]) .table-status-badge,
+[data-theme="light"] .table-status-badge {
+    background: #121212;
+    color: #ffffff;
+    border-color: #121212;
+}
+
+html:not([data-theme="dark"]) .table-status-badge i,
+[data-theme="light"] .table-status-badge i {
+    color: #ffffff;
+}
+
+/* ---- CTA Band Section (Pure Monochrome Contrast) ---- */
+.bmw-cta-section {
+    padding: 100px 0;
+    background: transparent;
+    text-align: center;
+    border-top: 1px solid var(--border-color);
+    position: relative;
+    z-index: 2;
+}
+
+.bmw-cta-box {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 60px 40px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(20, 20, 22, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 0px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+html:not([data-theme="dark"]) .bmw-cta-box,
+[data-theme="light"] .bmw-cta-box {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid #d0d0d0;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+}
+
+.bmw-cta-title {
+    font-size: clamp(30px, 4.5vw, 44px);
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--text-primary);
+    margin: 0 0 16px;
+    line-height: 1.25;
+}
+
+.bmw-cta-text {
+    font-size: 19px;
+    font-weight: 450;
+    line-height: 1.6;
+    color: var(--text-primary);
+    opacity: 0.92;
+    max-width: 580px;
+    margin: 0 auto 36px;
+}
+
+/* ---- Signature Dark Footer Band (Full-Bleed Carbon #262626) ---- */
+.bmw-footer {
+    background: #262626;
+    color: #ffffff;
+    padding: 64px 0 40px;
+    width: 100%;
+}
+
+[data-theme="dark"] .bmw-footer {
+    background: #0a0a0a;
+    border-top: 1px solid #222222;
+}
+
+/* Language Switcher Row (Horizontal Row of Plain Text Links) */
+.bmw-footer-lang-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+    padding-bottom: 36px;
+    border-bottom: 1px solid #444444;
+    margin-bottom: 48px;
+}
+
+.bmw-footer-lang-link {
+    font-size: 16px;
+    font-weight: 400;
+    color: #ffffff;
+    text-decoration: none;
+    transition: opacity 0.15s ease;
+    cursor: pointer;
+}
+
+.bmw-footer-lang-link:hover {
+    opacity: 0.7;
+    text-decoration: underline;
+}
+
+.bmw-footer-lang-link.active {
+    font-weight: 700;
+}
+
+/* Footer 4-Column Flat Links (Organized Plain White Text) */
+.bmw-footer-columns {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+    margin-bottom: 60px;
+}
+
+.bmw-footer-col {
+    display: flex;
+    flex-direction: column;
+}
+
+.bmw-footer-col-header {
+    font-size: 17px;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: 0.5px;
+    margin: 0 0 20px;
+}
+
+.bmw-footer-link-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.bmw-footer-link {
+    font-size: 15px;
+    font-weight: 450;
+    color: rgba(255, 255, 255, 0.90);
+    text-decoration: none;
+    transition: all 0.15s ease;
+}
+
+.bmw-footer-link:hover {
+    color: #ffffff;
+    text-decoration: underline;
+    opacity: 1;
+}
+
+/* Footer Bottom Bar */
+.bmw-footer-bottom {
+    padding-top: 28px;
+    border-top: 1px solid #444444;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 14px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.bmw-footer-bottom-links {
+    display: flex;
+    gap: 20px;
+}
+
+.bmw-footer-bottom-link {
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.bmw-footer-bottom-link:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+/* ---- Responsive Breakpoints ---- */
+@media (max-width: 1024px) {
+    .bmw-tools-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .bmw-spec-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .bmw-spec-item:nth-child(2) {
+        border-right: none;
+    }
+
+    .bmw-spec-item:nth-child(1),
+    .bmw-spec-item:nth-child(2) {
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .bmw-footer-columns {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 32px;
+    }
+}
+
+@media (max-width: 768px) {
+    .bmw-nav-links {
+        display: none;
+    }
+
+    .bmw-tagline {
+        display: none;
+    }
+
+    .bmw-tools-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .bmw-spec-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .bmw-spec-item {
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .bmw-spec-item:last-child {
+        border-bottom: none;
+    }
+
+    .bmw-footer-columns {
+        grid-template-columns: 1fr;
+    }
+
+    .bmw-footer-bottom {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+    }
+}
